@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPT101 Final Reviewer | Java GUI, File Handling & Exceptions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --card: #1e293b;
+            --card-hover: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --gradient-2: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+            --gradient-3: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--darker);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-tab {
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .nav-tab.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 2rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--card);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Module Cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .module-card.active-module {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .module-card.active-module::before {
+            transform: scaleX(1);
+        }
+
+        .module-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-card:nth-child(1) .module-icon { background: rgba(99, 102, 241, 0.2); }
+        .module-card:nth-child(2) .module-icon { background: rgba(6, 182, 212, 0.2); }
+        .module-card:nth-child(3) .module-icon { background: rgba(236, 72, 153, 0.2); }
+
+        .module-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .back-btn {
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--card-hover);
+        }
+
+        /* Cards Layout */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card p, .info-card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .info-card ul {
+            padding-left: 1.2rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .code-header {
+            background: #161b22;
+            padding: 0.75rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .code-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: var(--text-muted);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #30363d;
+            color: var(--text);
+        }
+
+        .code-block pre {
+            margin: 0;
+            padding: 1.2rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Flashcards */
+        .flashcards-container {
+            margin: 2rem 0;
+        }
+
+        .flashcard {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .flashcard:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        .flashcard.flipped {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border-color: var(--primary);
+        }
+
+        .flashcard-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .flashcard-answer {
+            display: none;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .flashcard.flipped .flashcard-answer {
+            display: block;
+        }
+
+        .flashcard-hint {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .quiz-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s;
+        }
+
+        .quiz-dot.correct { background: var(--success); box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+        .quiz-dot.wrong { background: var(--danger); box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+        .quiz-dot.current { background: var(--primary); transform: scale(1.3); }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .quiz-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quiz-message {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 1rem 0;
+        }
+
+        .restart-btn {
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Steps Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--dark);
+            margin-left: -5px;
+        }
+
+        .timeline-item h4 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Key Points */
+        .key-point {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1rem 0;
+        }
+
+        .key-point strong {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 1.5rem; }
+            .nav-tabs { flex-wrap: wrap; justify-content: center; }
+            .modules-grid { grid-template-columns: 1fr; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 1rem; }
+        }
+
+        /* Confetti Animation */
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9999;
+            animation: confetti 3s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">☕</div>
+                <span>IPT101 Reviewer</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showView('home')">Dashboard</button>
+                <button class="nav-tab" onclick="showView('module9')">Module 9</button>
+                <button class="nav-tab" onclick="showView('module10')">Module 10</button>
+                <button class="nav-tab" onclick="showView('module11')">Module 11</button>
+                <button class="nav-tab" onclick="showView('masterquiz')">Master Quiz</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Study Progress: 0%</div>
+    </div>
+
+    <main class="container">
+        <!-- HOME VIEW -->
+        <div id="home" class="content-section active">
+            <div class="hero">
+                <h1>Master Your <span>Java Finals</span></h1>
+                <p>Interactive reviewer covering WindowBuilder GUI, File Handling, and Exception Handling for IPT101</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Flashcards</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Quiz Questions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card" onclick="showView('module9')">
+                    <div class="module-icon">🖥️</div>
+                    <h3>Module 9</h3>
+                    <p>Developing your First Java Application Project using WindowBuilder plugin in Eclipse IDE</p>
+                    <div class="module-topics">
+                        <span class="topic-tag">Swing</span>
+                        <span class="topic-tag">SWT</span>
+                        <span class="topic-tag">JFrame</span>
+                        <span class="topic-tag">Event Handling</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="showView('module10')">
+                    <div class="module-icon">📁</div>
+                    <h3>Module 10</h3>
+                    <p>Java File Handling - create, read, write, and manipulate files using java.io package</p>
+                    <div class="module-topics">
+                        <span class="topic-tag">FileReader</span>
+                        <span class="topic-tag">FileWriter</span>
+                        <span class="topic-tag">Scanner</span>
+                        <span class="topic-tag">BufferedReader</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="showView('module11')">
+                    <div class="module-icon">⚠️</div>
+                    <h3>Module 11</h3>
+                    <p>Java Error and Exceptions - try-catch-finally, checked vs unchecked, throw and throws</p>
+                    <div class="module-topics">
+                        <span class="topic-tag">try-catch</span>
+                        <span class="topic-tag">finally</span>
+                        <span class="topic-tag">throw</span>
+                        <span class="topic-tag">throws</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container" style="text-align: center;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Ready to Test Your Knowledge?</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Take the comprehensive Master Quiz covering all three modules</p>
+                <button class="restart-btn" onclick="showView('masterquiz')" style="margin-top: 0;">Start Master Quiz 🚀</button>
+            </div>
+        </div>
+
+        <!-- MODULE 9 -->
+        <div id="module9" class="content-section">
+            <div class="section-header">
+                <button class="back-btn" onclick="showView('home')">← Back</button>
+                <h2>🖥️ Module 9: Java WindowBuilder</h2>
+            </div>
+
+            <div class="key-point">
+                <strong>Core Concept:</strong> WindowBuilder is a GUI design tool in Eclipse that allows drag-and-drop creation of Java applications using Swing or SWT components. It auto-generates Java code while providing real-time visual previews.
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>📌 What is WindowBuilder?</h4>
+                    <p>A powerful GUI design tool plugin for Eclipse IDE that enables developers to design graphical user interfaces using drag-and-drop functionality. Based on <strong>Swing</strong> or <strong>SWT</strong> components.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🎯 Why Use It?</h4>
+                    <ul>
+                        <li>Simplifies GUI creation (drag-and-drop)</li>
+                        <li>Eliminates complex layout coding</li>
+                        <li>Real-time visual previews</li>
+                        <li>Supports both Swing and SWT</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>✨ Key Features</h4>
+                    <ul>
+                        <li>Design various GUI components</li>
+                        <li>Built-in property editor</li>
+                        <li>Auto-generates structured Java code</li>
+                        <li>Design ↔ Source mode switching</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Installation Steps</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Step 1: Open Eclipse IDE</h4>
+                    <p>Launch your Eclipse development environment</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 2: Help → Eclipse Marketplace</h4>
+                    <p>Access the plugin repository</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 3: Search "WindowBuilder"</h4>
+                    <p>Locate the plugin package</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 4: Click Install</h4>
+                    <p>Select Swing Designer, then click Next</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 5: Restart Eclipse</h4>
+                    <p>Required for full integration</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Creating a New Project</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>File → New → Other</h4>
+                    <p>Find WindowBuilder-related templates</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Select WindowBuilder → Swing Designer → JFrame</h4>
+                    <p>JFrame provides basic window layout</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Enter Class Name → Finish</h4>
+                    <p>e.g., MyFirstGUI - becomes your main window class</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Design Tab vs Source Tab</h4>
+                    <p><strong>Design:</strong> Visual drag-and-drop canvas<br><strong>Source:</strong> Auto-generated Java code</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Sample Code: Login Window</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">LoginWindow.java</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">public class LoginWindow extends JFrame {
+    private JTextField textFieldUsername;
+    private JTextField textFieldPassword;
+
+    public LoginWindow() {
+        setTitle("Login");
+        setBounds(100, 100, 300, 200);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        JLabel lblUsername = new JLabel("Username:");
+        lblUsername.setBounds(30, 30, 80, 25);
+        getContentPane().add(lblUsername);
+
+        textFieldUsername = new JTextField();
+        textFieldUsername.setBounds(120, 30, 130, 25);
+        getContentPane().add(textFieldUsername);
+
+        JLabel lblPassword = new JLabel("Password:");
+        lblPassword.setBounds(30, 70, 80, 25);
+        getContentPane().add(lblPassword);
+
+        textFieldPassword = new JTextField();
+        textFieldPassword.setBounds(120, 70, 130, 25);
+        getContentPane().add(textFieldPassword);
+
+        JButton btnLogin = new JButton("Login");
+        btnLogin.setBounds(100, 110, 80, 30);
+        getContentPane().add(btnLogin);
+    }
+}</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Event Handling</h3>
+            <div class="key-point">
+                <strong>How to add:</strong> In Design View, right-click button → Add Event Handler → Action → actionPerformed. This creates the actionPerformed() method.
+            </div>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Button Click Event</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">btnLogin.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        String user = textFieldUsername.getText();
+        String pass = textFieldPassword.getText();
+        
+        if(user.equals("admin") && pass.equals("1234")) {
+            JOptionPane.showMessageDialog(null, "Login Successful!");
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid Credentials.");
+        }
+    }
+});</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Flashcards</h3>
+            <div class="flashcards-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What does WindowBuilder use for GUI components?</div>
+                    <div class="flashcard-answer">Swing or SWT (Standard Widget Toolkit) components</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What are the two tabs in the WindowBuilder editor?</div>
+                    <div class="flashcard-answer">Design Mode (visual) and Source Mode (code)</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What template provides a basic window layout?</div>
+                    <div class="flashcard-answer">JFrame (Java Frame)</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">How do you add a button click event?</div>
+                    <div class="flashcard-answer">Right-click → Add Event Handler → Action → actionPerformed</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What method closes the application when window closes?</div>
+                    <div class="flashcard-answer">setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Module 9 Quick Quiz</h3>
+                    <div class="quiz-progress" id="quiz9-progress"></div>
+                </div>
+                <div id="quiz9-container"></div>
+            </div>
+        </div>
+
+        <!-- MODULE 10 -->
+        <div id="module10" class="content-section">
+            <div class="section-header">
+                <button class="back-btn" onclick="showView('home')">← Back</button>
+                <h2>📁 Module 10: Java File Handling</h2>
+            </div>
+
+            <div class="key-point">
+                <strong>Core Concept:</strong> File handling enables programs to create, read, write, and manipulate files stored on disk. Essential for data persistence, logs, and configuration files. Key package: <strong>java.io</strong>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Key Classes Comparison</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Purpose</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>File</strong></td>
+                        <td>Represents file/directory pathnames</td>
+                        <td>Create, delete, check existence, get metadata</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FileReader</strong></td>
+                        <td>Reads character files</td>
+                        <td>Basic character-by-character reading</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BufferedReader</strong></td>
+                        <td>Wraps FileReader with buffering</td>
+                        <td>Reading line-by-line efficiently</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FileWriter</strong></td>
+                        <td>Writes characters to files</td>
+                        <td>Basic text writing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BufferedWriter</strong></td>
+                        <td>Wraps FileWriter with buffering</td>
+                        <td>Writing large text efficiently</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scanner</strong></td>
+                        <td>Flexible input utility</td>
+                        <td>Parsing primitive types, tokens, line-by-line</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PrintWriter</strong></td>
+                        <td>Writes formatted text</td>
+                        <td>Human-readable output, auto-flushing</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>📌 File Class</h4>
+                    <p>Represents file and directory pathnames abstractly. Provides methods to create, delete, inspect, and manipulate files. <strong>Does NOT read/write contents.</strong></p>
+                </div>
+                <div class="info-card">
+                    <h4>📌 FileReader / BufferedReader</h4>
+                    <p>FileReader reads character by character. BufferedReader wraps it for efficiency and provides <strong>readLine()</strong> for line-by-line reading.</p>
+                </div>
+                <div class="info-card">
+                    <h4>📌 FileWriter / BufferedWriter</h4>
+                    <p>FileWriter writes characters. BufferedWriter buffers output for better performance and provides <strong>newLine()</strong> for line breaks.</p>
+                </div>
+                <div class="info-card">
+                    <h4>📌 Scanner</h4>
+                    <p>Reads and parses primitive types and strings using regex. Great for extracting structured data (integers, floats, specific words).</p>
+                </div>
+                <div class="info-card">
+                    <h4>📌 PrintWriter</h4>
+                    <p>Writes formatted text with <strong>print()</strong> and <strong>println()</strong>. Supports auto-flushing for real-time logs.</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Creating and Checking Files</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">CreateFileExample.java</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">import java.io.File;
+import java.io.IOException;
+
+public class CreateFileExample {
+    public static void main(String[] args) {
+        try {
+            File myFile = new File("example.txt");
+            if (myFile.createNewFile()) {
+                System.out.println("File created: " + myFile.getName());
+            } else {
+                System.out.println("File already exists.");
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+            </div>
+
+            <div class="key-point">
+                <strong>Useful File Methods:</strong><br>
+                myFile.exists() — checks if file exists<br>
+                myFile.getName() — returns file name<br>
+                myFile.length() — returns file size in bytes<br>
+                myFile.delete() — deletes the file
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Writing to a File</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">WriteFileExample.java</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">import java.io.FileWriter;
+import java.io.IOException;
+
+public class WriteFileExample {
+    public static void main(String[] args) {
+        try {
+            FileWriter writer = new FileWriter("example.txt");
+            writer.write("Hello, Java File Handling!\\n");
+            writer.write("This text is written to a file.");
+            writer.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+            </div>
+
+            <div class="key-point">
+                <strong>Append Mode:</strong> To append instead of overwrite, use:<br>
+                <code>FileWriter writer = new FileWriter("example.txt", true);</code>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Reading from a File</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Method 1: Using Scanner</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class ReadFileExample {
+    public static void main(String[] args) {
+        try {
+            File myFile = new File("example.txt");
+            Scanner scanner = new Scanner(myFile);
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                System.out.println(line);
+            }
+            scanner.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found.");
+        }
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Method 2: Using BufferedReader</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">import java.io.*;
+
+public class ReadFileBuffered {
+    public static void main(String[] args) {
+        try {
+            BufferedReader reader = new BufferedReader(
+                new FileReader("example.txt")
+            );
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Flashcards</h3>
+            <div class="flashcards-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">Which class is used to represent file pathnames but NOT read/write contents?</div>
+                    <div class="flashcard-answer">File class</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What method does BufferedReader provide for reading entire lines?</div>
+                    <div class="flashcard-answer">readLine()</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">How do you enable append mode in FileWriter?</div>
+                    <div class="flashcard-answer">new FileWriter("file.txt", true)</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">Which class is best for parsing primitive types from a file?</div>
+                    <div class="flashcard-answer">Scanner</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What method does BufferedWriter provide for line breaks?</div>
+                    <div class="flashcard-answer">newLine()</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">Which package contains File Handling classes?</div>
+                    <div class="flashcard-answer">java.io</div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Module 10 Quick Quiz</h3>
+                    <div class="quiz-progress" id="quiz10-progress"></div>
+                </div>
+                <div id="quiz10-container"></div>
+            </div>
+        </div>
+
+        <!-- MODULE 11 -->
+        <div id="module11" class="content-section">
+            <div class="section-header">
+                <button class="back-btn" onclick="showView('home')">← Back</button>
+                <h2>⚠️ Module 11: Java Error and Exceptions</h2>
+            </div>
+
+            <div class="key-point">
+                <strong>Core Concept:</strong> Errors are serious JVM/environment problems (not recoverable). Exceptions are events during execution that can be anticipated and handled. Use try-catch-finally blocks for robust applications.
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Errors vs Exceptions</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Errors</th>
+                        <th>Exceptions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Definition</strong></td>
+                        <td>Serious problems, typically unrecoverable</td>
+                        <td>Events during execution that can be handled</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Examples</strong></td>
+                        <td>OutOfMemoryError, StackOverflowError</td>
+                        <td>ArithmeticException, FileNotFoundException</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Handling</strong></td>
+                        <td>Not meant to be caught by code</td>
+                        <td>Handled using try-catch blocks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cause</strong></td>
+                        <td>JVM or environment issues</td>
+                        <td>Programming or runtime conditions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin: 2rem 0 1rem;">Exception Categories</h3>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>🔵 Checked Exceptions</h4>
+                    <ul>
+                        <li>Detected at <strong>compile-time</strong></li>
+                        <li>Must be handled with try-catch or declared with <strong>throws</strong></li>
+                        <li>Examples: IOException, SQLException</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🟠 Unchecked Exceptions</h4>
+                    <ul>
+                        <li>Detected at <strong>runtime</strong></li>
+                        <li>Not required to be handled explicitly</li>
+                        <li>Examples: NullPointerException, ArithmeticException</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🔴 Errors</h4>
+                    <ul>
+                        <li>Not meant to be handled by code</li>
+                        <li>Indicate critical failures</li>
+                        <li>Examples: StackOverflowError, OutOfMemoryError</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">try-catch-finally Structure</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Basic Structure</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">try {
+    // Code that might throw an exception
+} catch (ExceptionType e) {
+    // Code that handles the exception
+} finally {
+    // Code that runs regardless (always executes)
+}</code></pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Division by Zero Example</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">public class DivideExample {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0; // Causes ArithmeticException
+            System.out.println("Result: " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero!");
+        } finally {
+            System.out.println("Execution completed.");
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Handling Multiple Exceptions</h3>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Multiple catch Blocks</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">try {
+    int[] arr = new int[3];
+    arr[5] = 10; // ArrayIndexOutOfBoundsException
+    int result = 10 / 0; // ArithmeticException
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Array index is invalid.");
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero.");
+} catch (Exception e) {
+    System.out.println("General exception occurred.");
+}</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">throw vs throws</h3>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>⚡ throw Keyword</h4>
+                    <p>Used to <strong>manually throw</strong> an exception in code.</p>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <pre><code class="language-java">if (age < 18) {
+    throw new ArithmeticException("Not eligible to vote");
+}</code></pre>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h4>📢 throws Keyword</h4>
+                    <p>Used in method signature to <strong>declare</strong> potential exceptions.</p>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <pre><code class="language-java">public void readFile() throws IOException {
+    FileReader fr = new FileReader("data.txt");
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Complete throws Example</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code class="language-java">import java.io.*;
+
+public class ReadFile {
+    public static void readFile() throws IOException {
+        FileReader fr = new FileReader("data.txt");
+        fr.read();
+        fr.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();
+        } catch (IOException e) {
+            System.out.println("File error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Flashcards</h3>
+            <div class="flashcards-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What is the difference between Error and Exception?</div>
+                    <div class="flashcard-answer">Errors are serious JVM problems (unrecoverable). Exceptions are runtime events that can be handled.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">When are Checked Exceptions detected?</div>
+                    <div class="flashcard-answer">At compile-time. Must be handled with try-catch or declared with throws.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">When are Unchecked Exceptions detected?</div>
+                    <div class="flashcard-answer">At runtime. Not required to be handled explicitly.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What block ALWAYS executes regardless of exceptions?</div>
+                    <div class="flashcard-answer">finally block</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What keyword manually throws an exception?</div>
+                    <div class="flashcard-answer">throw</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">What keyword declares exceptions in a method signature?</div>
+                    <div class="flashcard-answer">throws</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">Give an example of a Checked Exception</div>
+                    <div class="flashcard-answer">IOException, SQLException</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <span class="flashcard-hint">Click to flip</span>
+                    <div class="flashcard-question">Give an example of an Unchecked Exception</div>
+                    <div class="flashcard-answer">NullPointerException, ArithmeticException</div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Module 11 Quick Quiz</h3>
+                    <div class="quiz-progress" id="quiz11-progress"></div>
+                </div>
+                <div id="quiz11-container"></div>
+            </div>
+        </div>
+
+        <!-- MASTER QUIZ -->
+        <div id="masterquiz" class="content-section">
+            <div class="section-header">
+                <button class="back-btn" onclick="showView('home')">← Back</button>
+                <h2>🚀 Master Quiz: All Modules</h2>
+            </div>
+
+            <div class="quiz-container" style="min-height: 500px;">
+                <div class="quiz-header">
+                    <h3>Comprehensive Final Exam Reviewer</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Questions from Modules 9, 10, and 11</p>
+                    <div class="quiz-progress" id="master-progress"></div>
+                </div>
+                <div id="master-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>IPT101 - Integrative Programming and Technologies | 2nd Semester A.Y. 2025-2026</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Good luck on your finals! ☕💻</p>
+    </footer>
+
+    <script>
+        // =====================
+        // NAVIGATION & VIEWS
+        // =====================
+        let studyProgress = { module9: false, module10: false, module11: false, quiz: false };
+
+        function showView(viewId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            // Show target
+            document.getElementById(viewId).classList.add('active');
+            
+            // Update nav tabs
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            const tabMap = { 'home': 0, 'module9': 1, 'module10': 2, 'module11': 3, 'masterquiz': 4 };
+            if (tabMap[viewId] !== undefined) {
+                document.querySelectorAll('.nav-tab')[tabMap[viewId]].classList.add('active');
+            }
+
+            // Track progress
+            if (viewId === 'module9') studyProgress.module9 = true;
+            if (viewId === 'module10') studyProgress.module10 = true;
+            if (viewId === 'module11') studyProgress.module11 = true;
+            if (viewId === 'masterquiz') studyProgress.quiz = true;
+            updateProgress();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialize quizzes if needed
+            if (viewId === 'module9' && !quiz9Initialized) initQuiz9();
+            if (viewId === 'module10' && !quiz10Initialized) initQuiz10();
+            if (viewId === 'module11' && !quiz11Initialized) initQuiz11();
+            if (viewId === 'masterquiz' && !masterInitialized) initMasterQuiz();
+        }
+
+        function updateProgress() {
+            const completed = Object.values(studyProgress).filter(v => v).length;
+            const percent = (completed / 4) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `Study Progress: ${Math.round(percent)}%`;
+        }
+
+        // =====================
+        // COPY CODE
+        // =====================
+        function copyCode(btn) {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const original = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = 'var(--success)';
+                btn.style.color = 'white';
+                setTimeout(() => {
+                    btn.textContent = original;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // =====================
+        // QUIZ SYSTEM
+        // =====================
+        let quiz9Initialized = false;
+        let quiz10Initialized = false;
+        let quiz11Initialized = false;
+        let masterInitialized = false;
+
+        function createQuiz(containerId, progressId, questions, onComplete) {
+            let current = 0;
+            let score = 0;
+            const container = document.getElementById(containerId);
+            const progress = document.getElementById(progressId);
+
+            function renderDots() {
+                progress.innerHTML = questions.map((_, i) => 
+                    `<div class="quiz-dot ${i < current ? (i < score ? 'correct' : 'wrong') : ''} ${i === current ? 'current' : ''}"></div>`
+                ).join('');
+            }
+
+            function showQuestion() {
+                if (current >= questions.length) {
+                    showResult();
+                    return;
+                }
+                renderDots();
+                const q = questions[current];
+                container.innerHTML = `
+                    <div class="quiz-question">${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, i) => `
+                            <button class="quiz-option" onclick="window.checkAnswer(${i})">${opt}</button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            window.checkAnswer = function(idx) {
+                const q = questions[current];
+                const buttons = container.querySelectorAll('.quiz-option');
+                buttons.forEach((btn, i) => {
+                    btn.classList.add('disabled');
+                    if (i === q.correct) btn.classList.add('correct');
+                    else if (i === idx && i !== q.correct) btn.classList.add('wrong');
+                });
+                if (idx === q.correct) score++;
+                
+                setTimeout(() => {
+                    current++;
+                    showQuestion();
+                }, 1200);
+            };
+
+            function showResult() {
+                renderDots();
+                const pct = Math.round((score / questions.length) * 100);
+                let message = '';
+                if (pct >= 90) message = 'Outstanding! You\'re ready for the finals! 🎉';
+                else if (pct >= 70) message = 'Great job! Just a bit more review needed. 💪';
+                else if (pct >= 50) message = 'Good effort! Review the topics again. 📚';
+                else message = 'Keep studying! You\'ll get there. 🌟';
+
+                container.innerHTML = `
+                    <div class="quiz-result">
+                        <div class="quiz-score">${score}/${questions.length}</div>
+                        <div class="quiz-message">${message}</div>
+                        <button class="restart-btn" onclick="window.restartQuiz()">Try Again ↻</button>
+                    </div>
+                `;
+                if (pct >= 80) createConfetti();
+                if (onComplete) onComplete(score, questions.length);
+            }
+
+            window.restartQuiz = function() {
+                current = 0;
+                score = 0;
+                showQuestion();
+            };
+
+            showQuestion();
+        }
+
+        // Module 9 Questions
+        function initQuiz9() {
+            quiz9Initialized = true;
+            createQuiz('quiz9-container', 'quiz9-progress', [
+                { question: 'What IDE plugin is used for drag-and-drop GUI design in Java?', options: ['NetBeans', 'WindowBuilder', 'IntelliJ Designer', 'JavaFX Scene'], correct: 1 },
+                { question: 'Which component provides a basic window layout?', options: ['JPanel', 'JButton', 'JFrame', 'JLabel'], correct: 2 },
+                { question: 'WindowBuilder is based on which frameworks?', options: ['Spring and Hibernate', 'Swing and SWT', 'AWT and JavaFX', 'Servlet and JSP'], correct: 1 },
+                { question: 'What are the two tabs in WindowBuilder editor?', options: ['Code and Run', 'Design and Source', 'Edit and View', 'Build and Debug'], correct: 1 },
+                { question: 'How do you add a button click event?', options: ['Double-click the button', 'Right-click → Add Event Handler → Action', 'Type it manually only', 'Drag event from palette'], correct: 1 },
+                { question: 'What method sets the window title?', options: ['setName()', 'setTitle()', 'setLabel()', 'setHeader()'], correct: 1 },
+                { question: 'Which method closes the app when window is closed?', options: ['setCloseOperation()', 'setDefaultCloseOperation()', 'setExitOnClose()', 'setTerminate()'], correct: 1 },
+                { question: 'What class is used for text input fields?', options: ['JTextBox', 'JTextField', 'JInput', 'JTextArea'], correct: 1 }
+            ]);
+        }
+
+        // Module 10 Questions
+        function initQuiz10() {
+            quiz10Initialized = true;
+            createQuiz('quiz10-container', 'quiz10-progress', [
+                { question: 'Which class represents file pathnames but does NOT read/write?', options: ['FileReader', 'FileWriter', 'File', 'Scanner'], correct: 2 },
+                { question: 'Which package contains file handling classes?', options: ['java.util', 'java.io', 'java.file', 'java.nio'], correct: 1 },
+                { question: 'What method reads an entire line in BufferedReader?', options: ['read()', 'readLine()', 'nextLine()', 'getLine()'], correct: 1 },
+                { question: 'How do you enable append mode in FileWriter?', options: ['new FileWriter("file", append)', 'new FileWriter("file", true)', 'writer.append(true)', 'FileWriter.setAppend(true)'], correct: 1 },
+                { question: 'Which class is best for parsing integers from a file?', options: ['BufferedReader', 'FileReader', 'Scanner', 'PrintWriter'], correct: 2 },
+                { question: 'What does BufferedWriter.newLine() do?', options: ['Creates a new file', 'Inserts a line break', 'Opens new writer', 'Clears the buffer'], correct: 1 },
+                { question: 'Which method checks if a file exists?', options: ['isPresent()', 'exists()', 'available()', 'isFile()'], correct: 1 },
+                { question: 'What exception occurs when a file is not found during reading?', options: ['IOException', 'FileNotFoundException', 'NullPointerException', 'ArithmeticException'], correct: 1 }
+            ]);
+        }
+
+        // Module 11 Questions
+        function initQuiz11() {
+            quiz11Initialized = true;
+            createQuiz('quiz11-container', 'quiz11-progress', [
+                { question: 'Which block ALWAYS executes regardless of exceptions?', options: ['catch', 'try', 'finally', 'throw'], correct: 2 },
+                { question: 'When are Checked Exceptions detected?', options: ['Runtime', 'Compile-time', 'Deployment', 'Never'], correct: 1 },
+                { question: 'Which is an example of an Unchecked Exception?', options: ['IOException', 'SQLException', 'NullPointerException', 'FileNotFoundException'], correct: 2 },
+                { question: 'What keyword manually throws an exception?', options: ['throws', 'throw', 'catch', 'try'], correct: 1 },
+                { question: 'What keyword declares exceptions in a method signature?', options: ['throw', 'throws', 'catch', 'declare'], correct: 1 },
+                { question: 'Which is NOT meant to be handled by application code?', options: ['Exception', 'RuntimeException', 'Error', 'IOException'], correct: 2 },
+                { question: 'What happens if you divide by zero in Java?', options: ['Returns 0', 'Returns infinity', 'ArithmeticException', 'Compilation error'], correct: 2 },
+                { question: 'Can you have multiple catch blocks?', options: ['No, only one', 'Yes, for different exception types', 'Only in finally', 'Only with throw'], correct: 1 }
+            ]);
+        }
+
+        // Master Quiz Questions
+        function initMasterQuiz() {
+            masterInitialized = true;
+            const allQuestions = [
+                // Module 9
+                { question: '[M9] What plugin enables drag-and-drop GUI in Eclipse?', options: ['Scene Builder', 'WindowBuilder', 'Form Editor', 'GUI Maker'], correct: 1 },
+                { question: '[M9] Which framework does WindowBuilder use?', options: ['JavaFX only', 'Swing and SWT', 'AWT only', 'Spring'], correct: 1 },
+                { question: '[M9] What provides basic window layout?', options: ['JPanel', 'JFrame', 'JWindow', 'JDialog'], correct: 1 },
+                { question: '[M9] How to add button click event?', options: ['Right-click → Add Event Handler', 'Double click', 'Ctrl+Click', 'Type manually'], correct: 0 },
+                // Module 10
+                { question: '[M10] Which class only represents file paths?', options: ['FileReader', 'FileWriter', 'File', 'Scanner'], correct: 2 },
+                { question: '[M10] What package for file handling?', options: ['java.util', 'java.io', 'java.net', 'java.file'], correct: 1 },
+                { question: '[M10] Method to read entire line?', options: ['read()', 'readLine()', 'nextLine()', 'getLine()'], correct: 1 },
+                { question: '[M10] How to append to file?', options: ['new FileWriter("f", true)', 'writer.append()', 'FileWriter.appendMode()', 'setAppend(true)'], correct: 0 },
+                { question: '[M10] Best for parsing integers from file?', options: ['BufferedReader', 'Scanner', 'FileReader', 'PrintWriter'], correct: 1 },
+                // Module 11
+                { question: '[M11] Block that always executes?', options: ['catch', 'finally', 'throw', 'throws'], correct: 1 },
+                { question: '[M11] Checked exceptions detected when?', options: ['Runtime', 'Compile-time', 'Never', 'Link-time'], correct: 1 },
+                { question: '[M11] Example of Unchecked Exception?', options: ['IOException', 'SQLException', 'ArithmeticException', 'ClassNotFoundException'], correct: 2 },
+                { question: '[M11] Keyword to manually throw?', options: ['throws', 'throw', 'catch', 'try'], correct: 1 },
+                { question: '[M11] Keyword in method signature?', options: ['throw', 'throws', 'catch', 'declare'], correct: 1 },
+                { question: '[M11] Not handled by normal code?', options: ['Exception', 'Error', 'RuntimeException', 'Throwable'], correct: 1 },
+                { question: '[M11] Result of 10/0?', options: ['0', 'Infinity', 'ArithmeticException', 'NaN'], correct: 2 },
+                { question: '[M11] Multiple catch blocks allowed?', options: ['Yes', 'No', 'Only 2', 'Only with finally'], correct: 0 }
+            ];
+            createQuiz('master-container', 'master-progress', allQuestions, (score, total) => {
+                studyProgress.quiz = true;
+                updateProgress();
+            });
+        }
+
+        // =====================
+        // CONFETTI EFFECT
+        // =====================
+        function createConfetti() {
+            const colors = ['#6366f1', '#ec4899', '#06b6d4', '#10b981', '#f59e0b'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // =====================
+        // INIT
+        // =====================
+        document.addEventListener('DOMContentLoaded', () => {
+            hljs.highlightAll();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
